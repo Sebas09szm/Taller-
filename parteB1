@@ -1,0 +1,56 @@
+*
+  Taller integrador - Parte B - Ejercicio 1
+  class Rectangulo
+*/
+#include <iostream>
+using namespace std;
+
+class Rectangulo {
+private:
+    double base;
+    double altura;
+
+public:
+    void setBase(double b) {
+        if (b > 0) {
+            base = b;
+        } else {
+            base = 0;
+        }
+    }
+
+    void setAltura(double a) {
+        if (a > 0) {
+            altura = a;
+        } else {
+            altura = 0;
+        }
+    }
+
+    double getBase() const { return base; }
+    double getAltura() const { return altura; }
+
+    double area() const { return base * altura; }
+    double perimetro() const { return 2 * (base + altura); }
+
+    void imprimir() const {
+        cout << "Base: " << base << endl;
+        cout << "Altura: " << altura << endl;
+        cout << "Area: " << area() << endl;
+        cout << "Perimetro: " << perimetro() << endl;
+    }
+};
+
+int main() {
+    double b, a;
+    cout << "Base: ";
+    cin >> b;
+    cout << "Altura: ";
+    cin >> a;
+
+    Rectangulo r;
+    r.setBase(b);
+    r.setAltura(a);
+    r.imprimir();
+    return 0;
+}
