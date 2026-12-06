@@ -1,0 +1,78 @@
+/*
+  Taller integrador - Parte B - Ejercicio 2
+  class CuentaBancaria
+*/
+#include <iostream>
+#include <string>
+using namespace std;
+
+class CuentaBancaria {
+private:
+    string titular;
+    double saldo;
+
+public:
+    void setTitular(const string& t) {
+        titular = t;
+    }
+
+    void setSaldoInicial(double s) {
+        if (s < 0) {
+            saldo = 0;
+        } else {
+            saldo = s;
+        }
+    }
+
+    string getTitular() const { return titular; }
+    double getSaldo() const { return saldo; }
+
+    bool depositar(double monto) {
+        if (monto > 0) {
+            saldo += monto;
+            return true;
+        }
+        return false;
+    }
+
+    bool retirar(double monto) {
+        if (monto > 0 && monto <= saldo) {
+            saldo -= monto;
+            return true;
+        }
+        return false;
+    }
+
+    void imprimir() const {
+        cout << "Titular: " << titular << endl;
+        cout << "Saldo: " << saldo << endl;
+    }
+};
+
+int main() {
+    string titular;
+    double saldoInicial, deposito, retiro;
+
+    cout << "Titular: ";
+    getline(cin, titular);
+    cout << "Saldo inicial: ";
+    cin >> saldoInicial;
+    cout << "Monto a depositar: ";
+    cin >> deposito;
+    cout << "Monto a retirar: ";
+    cin >> retiro;
+
+    CuentaBancaria c;
+    c.setTitular(titular);
+    c.setSaldoInicial(saldoInicial);
+
+    if (!c.depositar(deposito)) {
+        cout << "Deposito invalido" << endl;
+    }
+    if (!c.retirar(retiro)) {
+        cout << "Retiro invalido" << endl;
+    }
+
+    c.imprimir();
+    return 0;
+}
